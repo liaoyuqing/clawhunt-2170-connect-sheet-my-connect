@@ -1,0 +1,8 @@
+# 本单自检日志：每一步都是本机实跑，退出码为本脚本捕获的真实退出码
+# 由 scripts/selftest.mjs 生成，末尾一行是汇总判定
+STEP | $ npm install --no-audit --no-fund | exit_code=0 | 1.4s | up to date in 524ms
+STEP | $ node scripts/build-npm.mjs | exit_code=0 | 3.0s | [build-npm] files 1191, bytes 1533408
+STEP | $ npx tsc --noEmit | exit_code=0 | 4.9s | (no output)
+STEP | $ npx vitest run | exit_code=0 | 7.5s | Tests  53 passed (53)
+STEP | $ node scripts/mutation-check.mjs | exit_code=0 | 34.7s | FINAL | 还原后复跑完整套件 | vitest exit_code=0 | Tests  53 passed (53) | 7.8s | restored_all=true
+RESULT | PASS | steps=5 | failed=0

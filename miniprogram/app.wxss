@@ -1,0 +1,10 @@
+/* 全局基础样式 */
+page {
+  font-size: 28rpx;
+  color: #1a1d24;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+}
+
+view, text {
+  box-sizing: border-box;
+}

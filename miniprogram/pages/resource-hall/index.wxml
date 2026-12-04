@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="head">
+    <view class="head__title">资源大厅</view>
+    <view class="head__entry" id="entry-my-connect" bind:tap="onMyConnectTap">
+      <t-icon name="chevron-right" size="24rpx" color="#0052d9" />
+      <text>我的对接</text>
+    </view>
+  </view>
+
+  <view class="list">
+    <view
+      class="card"
+      wx:for="{{resources}}"
+      wx:key="resourceId"
+      id="resource-{{item.resourceId}}"
+      data-id="{{item.resourceId}}"
+      bind:tap="onResourceTap"
+    >
+      <view class="card__title">{{item.title}}</view>
+      <view class="card__enterprise">{{item.enterpriseShortName}}</view>
+      <view class="card__summary">{{item.summary}}</view>
+    </view>
+  </view>
+</view>

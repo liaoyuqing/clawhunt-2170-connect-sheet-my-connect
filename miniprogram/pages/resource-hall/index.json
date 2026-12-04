@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "资源大厅",
+  "usingComponents": {
+    "t-icon": "tdesign-miniprogram/icon/icon"
+  }
+}

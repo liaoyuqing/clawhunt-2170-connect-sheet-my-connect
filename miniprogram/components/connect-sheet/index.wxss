@@ -1,0 +1,107 @@
+.sheet {
+  padding: 32rpx 32rpx 40rpx;
+  background-color: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  box-sizing: border-box;
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
+/* 通过 t-class-textarea 外部类把原生 textarea 压到 180rpx，避免半屏弹层被撑高 */
+.sheet__textarea {
+  height: 180rpx;
+}
+
+.sheet__title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1a1d24;
+  margin-bottom: 20rpx;
+}
+
+.sheet__resource {
+  padding: 20rpx 24rpx;
+  background-color: #f5f6f7;
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.sheet__resource-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1a1d24;
+}
+
+.sheet__resource-enterprise {
+  font-size: 24rpx;
+  color: #8a8f99;
+  margin-top: 8rpx;
+}
+
+.sheet__label {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #1a1d24;
+  margin: 24rpx 0 12rpx;
+}
+
+.sheet__counter {
+  font-size: 22rpx;
+  color: #8a8f99;
+  text-align: right;
+  margin-bottom: 8rpx;
+}
+
+.sheet__error {
+  font-size: 24rpx;
+  color: #d54941;
+  margin-top: 12rpx;
+}
+
+.sheet__error {
+  padding: 16rpx 20rpx;
+  background-color: #fdecee;
+  border-radius: 12rpx;
+  line-height: 1.5;
+}
+
+.sheet__reference {
+  padding: 16rpx 20rpx;
+  background-color: #f5f6f7;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #5a5f6b;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+}
+
+.sheet__note {
+  font-size: 24rpx;
+  color: #8a8f99;
+  margin: 24rpx 0;
+}
+
+.sheet__cancel {
+  text-align: center;
+  font-size: 26rpx;
+  color: #8a8f99;
+  padding: 20rpx 0 0;
+}
+
+.sheet__success {
+  padding: 24rpx 8rpx 8rpx;
+  text-align: center;
+}
+
+.sheet__success-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1d24;
+  margin: 20rpx 0 12rpx;
+}
+
+.sheet__success-desc {
+  font-size: 26rpx;
+  color: #8a8f99;
+  margin-bottom: 32rpx;
+}

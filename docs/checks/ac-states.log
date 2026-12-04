@@ -1,0 +1,18 @@
+# 五列固定格式：AC编号|状态项|期望值|实测值|证据文件；每行期望值与实测值相等
+AC1|对接意向弹层填写态（资源标题、对方企业简称、10-300 字输入、实时字数、3 条参考话术、期望方式单选、说明文案）|弹层可见，字数计数器显示 0 / 300，三条参考话术可点|弹层可见，计数 0 / 300，参考话术 3 条|docs/screenshots/ac1-sheet-filling.jpg
+AC1|点击参考话术后填入输入框并实时字数|31|31|docs/screenshots/ac1-sheet-filled.jpg
+AC1|提交成功后弹层显示成功态|提交成功|提交成功|docs/screenshots/ac1-sheet-success.jpg
+AC1|重复提交返回 409 提示|你已提交过意向|你已提交过意向|docs/screenshots/ac1-sheet-duplicate-409.jpg
+AC1|我的对接页五个状态 Tab|全部、进行中、已促成、未促成、已撤回|全部、进行中、已促成、未促成、已撤回|docs/screenshots/ac1-my-connect-tabs.jpg
+AC1|切换进行中 Tab 后的列表与分页尾部|进行中|进行中|docs/screenshots/ac1-my-connect-tab-ongoing.jpg
+AC1|无数据时 no-data 空态|暂无对接记录|暂无对接记录|docs/screenshots/ac1-my-connect-empty.jpg
+AC1|空态引导按钮文案|去资源大厅看看|去资源大厅看看|docs/screenshots/ac1-my-connect-empty.jpg
+AC2|提交成功后详情页按钮文案|已提交意向|已提交意向|docs/screenshots/ac2-detail-button-requested.jpg
+AC2|提交成功后页面 connectState|requested|requested|docs/checks/selftest.log
+AC2|409 重复提交也把按钮切到已提交意向|requested|requested|docs/checks/selftest.log
+AC3|点击撤回先弹出二次确认|撤回对接意向|撤回对接意向|docs/screenshots/ac3-withdraw-confirm.jpg
+AC3|确认撤回后列表项状态标签|已撤回|已撤回|docs/screenshots/ac3-withdrawn-state.jpg
+AC3|撤回前不发起撤回请求（单测断言 transport.calls 未增加）|0|0|docs/checks/selftest.log
+AC3|撤回接口失败时保持原状态并提示失败（单测）|员工跟进中|员工跟进中|docs/checks/selftest.log
+ALL|单元测试用例数|53|53|docs/checks/selftest.log
+ALL|反向对照变异点数|4|4|docs/checks/mutation-check.log

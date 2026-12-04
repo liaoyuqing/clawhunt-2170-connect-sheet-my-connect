@@ -1,0 +1,84 @@
+<view class="page">
+  <!-- 状态 Tabs：全部、进行中、已促成、未促成、已撤回 -->
+  <view class="tabs" id="status-tabs">
+    <view
+      class="tabs__item {{item.key === currentTab ? 'tabs__item--active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      id="tab-{{item.key}}"
+      data-key="{{item.key}}"
+      bind:tap="onTabTap"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}" id="list-loading">
+    <t-loading theme="circular" size="40rpx" />
+  </view>
+
+  <!-- 列表 -->
+  <view class="list" wx:elif="{{!empty}}" id="connect-list">
+    <view
+      class="card"
+      wx:for="{{items}}"
+      wx:key="id"
+      id="item-{{item.id}}"
+      data-id="{{item.id}}"
+      data-resource="{{item.resourceId}}"
+      bind:tap="onItemTap"
+    >
+      <view class="card__head">
+        <view class="card__title" id="title-{{item.id}}">{{item.resourceTitle}}</view>
+        <t-tag
+          id="status-{{item.id}}"
+          theme="{{item.statusTheme}}"
+          variant="{{item.statusVariant}}"
+          size="small"
+          shape="round"
+        >
+          {{item.statusLabel}}
+        </t-tag>
+      </view>
+      <view class="card__enterprise" id="enterprise-{{item.id}}">{{item.enterpriseShortName}}</view>
+      <view class="card__time" id="time-{{item.id}}">提交时间：{{item.submittedAtText}}</view>
+      <view class="card__note" id="note-{{item.id}}">{{item.staffNote}}</view>
+      <view class="card__foot" wx:if="{{item.withdrawable}}">
+        <view class="card__withdraw" id="withdraw-{{item.id}}" data-id="{{item.id}}" catch:tap="onWithdrawTap">
+          撤回意向
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空态：无数据时展示，并引导去资源大厅看看 -->
+  <view class="empty" wx:else id="empty-block">
+    <t-empty id="empty-state" description="{{emptyDescription}}" />
+    <view class="empty__action">
+      <t-button id="empty-action" theme="primary" variant="outline" size="medium" bind:tap="onGoHall">
+        {{emptyActionText}}
+      </t-button>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="foot" wx:if="{{!empty}}" id="list-foot">
+    <text wx:if="{{loadingMore}}" id="foot-loading">正在加载更多…</text>
+    <text wx:elif="{{!hasMore}}" id="foot-end">没有更多了</text>
+    <text wx:else id="foot-more">上拉加载更多</text>
+  </view>
+</view>
+
+<!-- 撤回二次确认 -->
+<t-dialog
+  id="withdraw-dialog"
+  visible="{{withdrawVisible}}"
+  title="撤回对接意向"
+  content="撤回后将不再推进这条意向，确定撤回「{{withdrawTargetTitle}}」吗？"
+  confirm-btn="确认撤回"
+  cancel-btn="再想想"
+  bind:confirm="onConfirmWithdraw"
+  bind:cancel="onCancelWithdraw"
+  bind:close="onCancelWithdraw"
+/>

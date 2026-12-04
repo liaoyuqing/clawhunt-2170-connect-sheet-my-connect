@@ -1,0 +1,83 @@
+<t-popup
+  visible="{{visible}}"
+  placement="bottom"
+  show-overlay="{{true}}"
+  close-on-overlay-click="{{true}}"
+  bind:visible-change="onClose"
+  t-class="connect-sheet__popup"
+>
+  <view class="sheet" id="connect-sheet" style="max-height: 80vh; overflow-y: auto;">
+    <!-- 成功态 -->
+    <view class="sheet__success" wx:if="{{success}}" id="sheet-success">
+      <t-icon name="check-circle-filled" size="72rpx" color="#00a870" />
+      <view class="sheet__success-title" id="sheet-success-title">提交成功</view>
+      <view class="sheet__success-desc" id="sheet-success-desc">平台工作人员将在 2 个工作日内联系你，协助双方对接</view>
+      <t-button theme="primary" block bind:tap="onViewMyConnect" id="sheet-success-action">查看我的对接</t-button>
+      <view class="sheet__cancel" id="sheet-success-close" bind:tap="onClose">完成</view>
+    </view>
+
+    <!-- 填写态 -->
+    <block wx:else>
+      <view class="sheet__title" id="sheet-title">提交对接意向</view>
+      <view class="sheet__resource" id="sheet-resource">
+        <view class="sheet__resource-title" id="sheet-resource-title">{{resourceTitle}}</view>
+        <view class="sheet__resource-enterprise" id="sheet-enterprise">{{enterpriseShortName}}</view>
+      </view>
+
+      <!-- 平台返回的错误（409 重复提交、422 联系方式等）固定在表单顶部，避免被长表单挤出可视区 -->
+      <view class="sheet__error" wx:if="{{errorMessage}}" id="sheet-error">{{errorMessage}}</view>
+
+      <view class="sheet__label">对接诉求</view>
+      <view class="sheet__counter" id="intent-counter">{{intentChars}} / 300</view>
+      <t-textarea
+        id="intent-input"
+        value="{{intent}}"
+        maxlength="{{300}}"
+        allow-input-over-max="{{true}}"
+        indicator="{{false}}"
+        bordered="{{true}}"
+        style="height: 220rpx;"
+        t-class-textarea="sheet__textarea"
+        placeholder="请填写对接诉求，10-300 字"
+        bind:change="onIntentInput"
+      />
+      <view class="sheet__error" wx:if="{{intentError}}" id="intent-error">{{intentError}}</view>
+
+      <view class="sheet__label">参考话术</view>
+      <view
+        class="sheet__reference"
+        wx:for="{{referenceScripts}}"
+        wx:key="*this"
+        id="reference-{{index}}"
+        data-index="{{index}}"
+        bind:tap="onReferenceTap"
+      >
+        {{item}}
+      </view>
+
+      <view class="sheet__label">期望对接方式</view>
+      <t-radio-group
+        id="expected-way"
+        value="{{expectedWay}}"
+        options="{{expectedWayOptions}}"
+        direction="vertical"
+        borderless="{{true}}"
+        bind:change="onExpectedWayChange"
+      />
+
+      <view class="sheet__note" id="sheet-note">{{contactNote}}</view>
+
+      <t-button
+        theme="primary"
+        block
+        loading="{{submitting}}"
+        disabled="{{submitting}}"
+        bind:tap="onSubmit"
+        id="sheet-submit"
+      >
+        提交对接意向
+      </t-button>
+      <view class="sheet__cancel" id="sheet-cancel" bind:tap="onClose">取消</view>
+    </block>
+  </view>
+</t-popup>

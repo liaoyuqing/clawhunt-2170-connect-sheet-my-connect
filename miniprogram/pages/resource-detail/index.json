@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "资源详情",
+  "usingComponents": {
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-icon": "tdesign-miniprogram/icon/icon",
+    "t-tag": "tdesign-miniprogram/tag/tag",
+    "connect-sheet": "../../components/connect-sheet/index"
+  }
+}

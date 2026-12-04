@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="hero" id="resource-hero">
+    <view class="hero__title" id="resource-title">{{title}}</view>
+    <view class="hero__enterprise" id="resource-enterprise">{{enterpriseShortName}}</view>
+  </view>
+
+  <view class="section">
+    <view class="section__title">资源说明</view>
+    <view class="section__text" id="resource-summary">{{summary}}</view>
+  </view>
+
+  <view class="section">
+    <view class="section__title">对接方式</view>
+    <view class="section__text">提交对接意向之后，平台工作人员将在 2 个工作日内联系你，协助双方对接。</view>
+  </view>
+
+  <view class="bar">
+    <t-button
+      id="connect-button"
+      theme="primary"
+      size="large"
+      block
+      bind:tap="onConnectTap"
+    >
+      {{buttonText}}
+    </t-button>
+  </view>
+
+  <!-- 对接意向半屏弹层 -->
+  <connect-sheet
+    id="connect-sheet"
+    visible="{{sheetVisible}}"
+    resource-id="{{resourceId}}"
+    resource-title="{{title}}"
+    enterprise-short-name="{{enterpriseShortName}}"
+    prefill-intent="{{prefillIntent}}"
+    bind:visible-change="onSheetVisibleChange"
+    bind:submitted="onSheetSubmitted"
+    bind:view-my-connect="onViewMyConnect"
+  />
+</view>

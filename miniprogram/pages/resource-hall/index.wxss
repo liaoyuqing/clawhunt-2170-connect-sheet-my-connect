@@ -1,0 +1,58 @@
+page {
+  background-color: #f5f6f7;
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 24rpx 20rpx;
+}
+
+.head__title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1a1d24;
+}
+
+.head__entry {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #0052d9;
+}
+
+.list {
+  padding: 0 24rpx;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.card__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1d24;
+}
+
+.card__enterprise {
+  font-size: 24rpx;
+  color: #8a8f99;
+  margin-top: 8rpx;
+}
+
+.card__summary {
+  font-size: 26rpx;
+  color: #5a5f6b;
+  line-height: 1.6;
+  margin-top: 12rpx;
+}

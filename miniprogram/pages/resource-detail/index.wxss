@@ -1,0 +1,56 @@
+page {
+  background-color: #f5f6f7;
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 200rpx;
+  box-sizing: border-box;
+}
+
+.hero {
+  background-color: #ffffff;
+  padding: 32rpx 24rpx;
+}
+
+.hero__title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1a1d24;
+  line-height: 1.4;
+}
+
+.hero__enterprise {
+  font-size: 26rpx;
+  color: #8a8f99;
+  margin-top: 12rpx;
+}
+
+.section {
+  background-color: #ffffff;
+  margin-top: 20rpx;
+  padding: 28rpx 24rpx;
+}
+
+.section__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1d24;
+  margin-bottom: 16rpx;
+}
+
+.section__text {
+  font-size: 28rpx;
+  color: #5a5f6b;
+  line-height: 1.7;
+}
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24rpx 32rpx calc(24rpx + env(safe-area-inset-bottom));
+  background-color: #ffffff;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
