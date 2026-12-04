@@ -1,7 +1,7 @@
 # 反向对照日志：每个变异点故意改坏实现，单测必须变红，随后逐字节还原
-M1 | 去掉 10-300 字校验的下限（少于 10 字也放行） | miniprogram/utils/connect-view.ts | 覆盖用例: tests/connect-view.spec.ts 少于 10 字不通过 | vitest exit_code=1 | Tests  2 failed | 51 passed (53) | 已变红 | 用时 6.8s | restored=true
-M2 | 去掉撤回的二次确认（点击撤回不再弹出确认态） | miniprogram/controller/my-connect-controller.ts | 覆盖用例: tests/my-connect.spec.ts 点击撤回只打开二次确认 | vitest exit_code=1 | Tests  1 failed | 52 passed (53) | 已变红 | 用时 6.2s | restored=true
-M3 | 把 409 重复提交提示写成「提交成功」 | miniprogram/utils/connect-view.ts | 覆盖用例: tests/connect-view.spec.ts 409 映射为「你已提交过意向」 | vitest exit_code=1 | Tests  2 failed | 51 passed (53) | 已变红 | 用时 6.6s | restored=true
-M4 | 撤回接口失败也把列表项改成本地「已撤回」（失败报成功） | miniprogram/controller/my-connect-controller.ts | 覆盖用例: tests/my-connect.spec.ts 撤回接口失败保留原状态 | vitest exit_code=1 | Tests  2 failed | 51 passed (53) | 已变红 | 用时 6.6s | restored=true
-FINAL | 还原后复跑完整套件 | vitest exit_code=0 | Tests  53 passed (53) | 7.8s | restored_all=true
+M1 | 去掉 10-300 字校验的下限（少于 10 字也放行） | miniprogram/utils/connect-view.ts | 覆盖用例: tests/connect-view.spec.ts 少于 10 字不通过 | vitest exit_code=1 | Tests  2 failed | 51 passed (53) | 已变红 | 用时 4.3s | restored=true
+M2 | 去掉撤回的二次确认（点击撤回不再弹出确认态） | miniprogram/controller/my-connect-controller.ts | 覆盖用例: tests/my-connect.spec.ts 点击撤回只打开二次确认 | vitest exit_code=1 | Tests  1 failed | 52 passed (53) | 已变红 | 用时 4.2s | restored=true
+M3 | 把 409 重复提交提示写成「提交成功」 | miniprogram/utils/connect-view.ts | 覆盖用例: tests/connect-view.spec.ts 409 映射为「你已提交过意向」 | vitest exit_code=1 | Tests  2 failed | 51 passed (53) | 已变红 | 用时 4.4s | restored=true
+M4 | 撤回接口失败也把列表项改成本地「已撤回」（失败报成功） | miniprogram/controller/my-connect-controller.ts | 覆盖用例: tests/my-connect.spec.ts 撤回接口失败保留原状态 | vitest exit_code=1 | Tests  2 failed | 51 passed (53) | 已变红 | 用时 4.2s | restored=true
+FINAL | 还原后复跑完整套件 | vitest exit_code=0 | Tests  53 passed (53) | 4.5s | restored_all=true
 RESULT | PASS | mutations=4 | all_turned_red=true | restored_all=true | final_exit_code=0

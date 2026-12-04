@@ -95,12 +95,17 @@ for (const mutation of MUTATIONS) {
   const absolute = join(root, mutation.file);
   const original = readFileSync(absolute, 'utf8');
   const originalHash = sha256(original);
-  if (original.indexOf(mutation.from) < 0) {
+  // 检出副本可能被 git 的换行转换改成 CRLF，匹配前按检测到的行尾归一化成 LF，写回时还原，
+  // 还原校验用原始字节的 sha256，保证逐字节一致。
+  const eol = original.indexOf('\r\n') >= 0 ? '\r\n' : '\n';
+  const normalized = original.replace(/\r\n/g, '\n');
+  if (normalized.indexOf(mutation.from) < 0) {
     lines.push(mutation.id + ' | ' + mutation.name + ' | ' + mutation.file + ' | 变异点未找到，脚本失败');
     allRed = false;
     continue;
   }
-  writeFileSync(absolute, original.replace(mutation.from, mutation.to), 'utf8');
+  const mutated = normalized.replace(mutation.from, mutation.to).replace(/\n/g, eol);
+  writeFileSync(absolute, mutated, 'utf8');
   const run = runSuite();
   writeFileSync(absolute, original, 'utf8');
   const restoredHash = sha256(readFileSync(absolute, 'utf8'));
